@@ -1,56 +1,43 @@
-# Welcome to your Expo app 👋
+# AniPocket
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Нативное мобильное приложение для просмотра аниме (YummyAnime API) на React Native / Expo.
 
-## Get started
+## Готовый релиз (iOS)
 
-1. Install dependencies
+- Подписанный Release-билд: [`releases/AniPocket.ipa`](releases/AniPocket.ipa) (автономный, со встроенным `main.jsbundle`, не требует Metro).
 
-   ```bash
-   npm install
-   ```
+## Структура проекта
 
-2. Start the app
+- `src/app/` — экраны Expo Router (Главная, Медиатека, Поиск, Загрузки, Профиль, Настройки).
+- `src/api/` — клиент YummyAnime API, поиск и резолверы потоков (Kodik, CDNVideoHub, Aksor, VK).
+- `src/components/` — нативный UI в стиле Apple TV / iOS (`#0A84FF`), видеоплеер, контекстные меню, карточки.
+- `src/utils/` — локальные сторы (история, медиатека, оффлайн-загрузки, кэш).
+- `modules/local-hls-server/` — локальный нативный Expo-модуль (iOS Swift/UIKit: локальный HLS-прокси, фоновый загрузчик, HTTP/3 клиент, `UIContextMenu`, анимация загрузки).
+- `ios/` — нативный Xcode-проект (включая `AniPocket.icon` и Liquid Glass `SplashScreen.storyboard`).
+- `patches/` — патчи `patch-package` для `expo-modules-autolinking` и `react-native-screens`.
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Запуск на macOS (iOS)
 
 ```bash
-npm run reset-project
+npm install
+cd ios && pod install && cd ..
+npx expo run:ios --device
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Сборка автономного Release:
 
-### Other setup steps
+```bash
+npx expo run:ios --device --configuration Release
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Подготовка к портированию на Android (Windows)
 
-## Learn more
+```bash
+npm install
+npx expo prebuild --platform android
+npx expo run:android
+```
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Что потребуется адаптировать под Android:
+- `modules/local-hls-server/android/` — Android-реализация локального HLS-прокси и фонового загрузчика (на iOS реализовано в `modules/local-hls-server/ios/`).
+- Нативные iOS-обёртки (`@expo/ui/swift-ui`, `AppleTVContextMenuView`, `AppleTVDownloadRingView`, `expo-router/unstable-native-tabs`) — добавить Android-аналоги или кроссплатформенные ветки по `Platform.OS`.

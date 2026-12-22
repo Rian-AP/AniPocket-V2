@@ -1,0 +1,14 @@
+# Keep LF line endings across macOS and Windows (critical for patches/, Podfile, and scripts)
+* text=auto eol=lf
+
+# Binary assets & releases
+*.ipa binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.car binary
+*.ttf binary
+*.otf binary
+*.woff2 binary

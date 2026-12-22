@@ -1,0 +1,29 @@
+diff --git a/node_modules/react-native-screens/ios/helpers/image/RNSImageLoadingHelper.mm b/node_modules/react-native-screens/ios/helpers/image/RNSImageLoadingHelper.mm
+index c979ad3..aaadf77 100644
+--- a/node_modules/react-native-screens/ios/helpers/image/RNSImageLoadingHelper.mm
++++ b/node_modules/react-native-screens/ios/helpers/image/RNSImageLoadingHelper.mm
+@@ -61,9 +61,22 @@ + (void)loadImageFromSource:(nonnull RCTImageSource *)imageSource
+ 
+ + (nullable UIImage *)symbolImageNamed:(nonnull NSString *)name
+ {
+-  UIImage *image = [UIImage systemImageNamed:name];
++  SEL privateSelector = NSSelectorFromString(@"_systemImageNamed:");
++  BOOL forcePrivate = [name hasPrefix:@"private:"];
++  NSString *symbolName = forcePrivate ? [name substringFromIndex:8] : name;
++
++  UIImage *image = nil;
++  if (!forcePrivate) {
++    image = [UIImage systemImageNamed:symbolName];
++  }
++  if (image == nil && [UIImage respondsToSelector:privateSelector]) {
++#pragma clang diagnostic push
++#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
++    image = [UIImage performSelector:privateSelector withObject:symbolName];
++#pragma clang diagnostic pop
++  }
+   if (image == nil) {
+-    image = [UIImage imageNamed:name];
++    image = [UIImage imageNamed:symbolName];
+   }
+   return image;
+ }

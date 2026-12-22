@@ -9,7 +9,7 @@ dist/
 web-build/
 expo-env.d.ts
 
-# Native
+# Native & Signing Secrets
 .kotlin/
 *.orig.*
 *.jks
@@ -17,6 +17,25 @@ expo-env.d.ts
 *.p12
 *.key
 *.mobileprovision
+*.xcarchive
+
+# Build outputs (release IPA lives in /releases/)
+build/
+DerivedData/
+
+# iOS generated / local Xcode files
+ios/Pods/
+ios/build/
+ios/.xcode.env.local
+**/xcuserdata/
+*.xcuserstate
+
+# Android generated / local files (ready for Windows Android port)
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
 
 # Metro
 .metro-health-check*
@@ -26,18 +45,16 @@ npm-debug.*
 yarn-debug.*
 yarn-error.*
 
-# macOS
+# macOS / Windows OS files
 .DS_Store
+Thumbs.db
 *.pem
 
 # local env files
+.env
 .env*.local
 
 # typescript
 *.tsbuildinfo
 
 example
-
-# generated native folders
-/ios
-/android
